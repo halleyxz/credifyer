@@ -76,13 +76,24 @@ Copy `backend/.env.example` to `backend/.env` and change only the settings you n
 
 ## Source package
 
-The repository includes `Credifyer_Source_Code.tar.bz2`, which contains the backend, frontend, privacy-safe tests, and developer documentation in their original folder structure. Extract it at the repository root with:
+The source archive is stored as numbered parts in this repository because of GitHub's per-upload payload limits. Clone the repository, then join the parts into the original archive.
 
-```bash
-tar -xzf Credifyer_Source_Code.tar.gz
+**Windows PowerShell**
+```powershell
+$parts = Get-ChildItem Credifyer_Source_Code.tar.bz2.part-* | Sort-Object Name
+$out = [System.IO.File]::Create("Credifyer_Source_Code.tar.bz2")
+foreach ($part in $parts) { $stream = [System.IO.File]::OpenRead($part.FullName); $stream.CopyTo($out); $stream.Dispose() }
+$out.Dispose()
+tar -xjf Credifyer_Source_Code.tar.bz2
 ```
 
-A fixture and its dedicated test that contained a real person's certificate details were omitted from the public source bundle.
+**macOS / Linux**
+```bash
+cat Credifyer_Source_Code.tar.bz2.part-* > Credifyer_Source_Code.tar.bz2
+tar -xjf Credifyer_Source_Code.tar.bz2
+```
+
+The archive contains the backend, frontend, privacy-safe tests, and developer documentation in their original folder structure. A fixture and its dedicated test that contained a real person's certificate details were omitted from the public source bundle.
 
 ## Repository contents and privacy
 
