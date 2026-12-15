@@ -76,7 +76,13 @@ Copy `backend/.env.example` to `backend/.env` and change only the settings you n
 
 ## Source package
 
-The repository includes `Credifyer_Source_Code.zip`, which contains the backend, frontend, tests, and developer documentation in their original folder structure. Extract it at the repository root to work with the project files.
+The repository includes `Credifyer_Source_Code.tar.gz`, which contains the backend, frontend, privacy-safe tests, and developer documentation in their original folder structure. Extract it at the repository root with:
+
+```bash
+tar -xzf Credifyer_Source_Code.tar.gz
+```
+
+A fixture and its dedicated test that contained a real person's certificate details were omitted from the public source bundle.
 
 ## Repository contents and privacy
 
