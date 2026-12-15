@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data
+backend/storage/uploads/*
+!backend/storage/uploads/.gitkeep
+backend/storage/cache/*
+!backend/storage/cache/.gitkeep
+backend/*.db
+backend/*.sqlite3
+*.log
+
+# ML weights
+backend/app/ml/weights/*
+!backend/app/ml/weights/.gitkeep
+*.pt
+*.pth
+*.onnx
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
